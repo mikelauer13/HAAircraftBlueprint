@@ -1,0 +1,12 @@
+{
+  "name": "ha-aircraft-blueprint",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Aircraft blueprint artwork for Home Assistant using FlightRadar24 sensor data",
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "test": "node tests/test-card.js",
+    "check": "npm run build && npm test"
+  }
+}
