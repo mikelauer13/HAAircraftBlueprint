@@ -1,0 +1,15 @@
+'use strict';
+const fs = require('node:fs');
+const path = require('node:path');
+const root = path.resolve(__dirname, '..');
+const sourcePath = path.join(root, 'src', 'HAAircraftBlueprint.js');
+const outputPath = path.join(root, 'dist', 'HAAircraftBlueprint.js');
+const packageJson = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
+const hacs = JSON.parse(fs.readFileSync(path.join(root, 'hacs.json'), 'utf8'));
+const source = fs.readFileSync(sourcePath, 'utf8');
+if (!source.includes("customElements.define('ha-aircraft-blueprint'")) throw new Error('Card registration missing');
+if (hacs.filename !== path.basename(outputPath)) throw new Error(`hacs.json filename must be ${path.basename(outputPath)}`);
+if (!source.includes(`const CARD_VERSION = '${packageJson.version}'`)) throw new Error('Card version does not match package.json');
+fs.mkdirSync(path.dirname(outputPath), { recursive: true });
+fs.writeFileSync(outputPath, source.replace(/\r\n/g, '\n'));
+console.log(`Built ${path.relative(root, outputPath)} (${packageJson.version})`);

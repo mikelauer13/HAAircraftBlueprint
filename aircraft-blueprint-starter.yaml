@@ -1,0 +1,57 @@
+# HAAircraftBlueprint starter dashboard
+# Import as a new YAML dashboard or paste into a dashboard's raw configuration.
+# First view uses fictional sample flights. Second view uses live FR24 data.
+title: Aircraft Blueprint
+views:
+  - title: Blueprint Studio
+    path: blueprint-studio
+    icon: mdi:airplane-cog
+    cards:
+      - type: markdown
+        content: |
+          # Aircraft Blueprint Studio
+          Preview the artwork and controls with **fictional sample flights**.
+          This view does not contact FlightRadar24 and is not live tracking.
+      - type: custom:ha-aircraft-blueprint
+        mock_data: true
+        rotate_seconds: 12
+        max_aircraft: 16
+      - type: markdown
+        content: |
+          **Demo only:** registrations, callsigns, aircraft and telemetry are invented examples.
+          Switch to **Live Airspace** after configuring the FlightRadar24 integration.
+  - title: Live Airspace
+    path: live-airspace
+    icon: mdi:radar
+    cards:
+      - type: custom:ha-aircraft-blueprint
+        entity: sensor.flightradar24_current_in_area
+        rotate_seconds: 10
+        max_aircraft: 30
+      - type: custom:flightradar24-card
+        entity: sensor.flightradar24_current_in_area
+        title: Monitored Airspace
+        map_style: osm
+        show_header: true
+        show_flights: true
+        show_map: true
+        show_tracks: true
+        detail_level: full
+        altitude_unit: ft
+        distance_unit: km
+        speed_unit: kts
+      - type: entities
+        title: FlightRadar24 sensors
+        show_header_toggle: false
+        entities:
+          - entity: sensor.flightradar24_current_in_area
+            name: Aircraft currently in area
+          - entity: sensor.flightradar24_entered_area
+            name: Recently entered
+          - entity: sensor.flightradar24_exited_area
+            name: Recently exited
+          - entity: sensor.flightradar24_additional_tracked
+            name: Additional tracked
+      - type: markdown
+        content: |
+          **Tracking note:** `Current in area` powers the artwork and map. `Additional tracked` is for aircraft you explicitly follow outside the monitored radius. The integration's optional `device_tracker` feature represents one live additional-tracked flight, not every aircraft in the area.
