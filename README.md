@@ -1,3 +1,9 @@
+don’t install this it’s not remotely ready 
+
+
+
+
+
 # Aircraft Blueprint for Home Assistant
 
 A Lovelace custom card that turns aircraft reported by the FlightRadar24 Home Assistant integration into an artwork-led aircraft blueprint display. Aircraft data is read locally from your Home Assistant entity; this project does not scrape FlightRadar24, make network requests, or require MQTT.
