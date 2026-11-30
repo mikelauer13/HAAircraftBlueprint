@@ -164,7 +164,7 @@ function planeDrawing(family, heading, code, model) {
 
   const h = Number(heading);
   const rotation = Number.isFinite(h) ? `rotate(${h} 260 125)` : '';
-  // Deliberately generic family silhouettes until model-specific art is curated.
+  // Keep a generic family fallback for aircraft types outside the catalogue.
   if (family === 'rotor') return `<g transform="${rotation}" class="airframe"><ellipse cx="260" cy="128" rx="17" ry="35"/><path d="M260 92V53M244 53H276M260 163V194M248 194H272M260 128H145M145 128L119 114M145 128L119 142M260 103L245 128L260 153L275 128Z"/><path class="detail" d="M242 128H278M260 92V163"/></g>`;
   if (family === 'prop') return `<g transform="${rotation}" class="airframe"><path d="M260 20L273 96L405 124L405 137L274 119L283 177L320 197V205L260 188L200 205V197L237 177L246 119L115 137V124L247 96Z"/><path class="detail" d="M150 118V142M370 118V142M246 119L260 20L274 119"/><circle class="detail" cx="150" cy="130" r="17"/><circle class="detail" cx="370" cy="130" r="17"/></g>`;
   return `<g transform="${rotation}" class="airframe"><path d="M260 12L274 92L445 126L445 140L275 119L285 178L325 200V208L260 190L195 208V200L235 178L245 119L75 140V126L246 92Z"/><path class="detail" d="M246 92L260 12L274 92M235 178H285M108 132H145M375 132H412"/></g>`;
