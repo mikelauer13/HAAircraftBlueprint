@@ -29,17 +29,11 @@ The catalogue uses published lengths and wingspans from [Wingspan](https://githu
 
 The drawings are artistic top-down planform silhouettes, not engineering drawings. They intentionally simplify variant details such as winglets, engine nacelles, and sub-variant geometry. Unsupported codes should continue to use the card's existing family fallback.
 
-## Integration handoff
+## Integration status
 
-The current card is a single JavaScript source file. Integration should:
+The catalogue is now bundled by `scripts/build.js` and used by `src/HAAircraftBlueprint.js` when an aircraft code or model name matches. The existing generic jet, propeller, and rotorcraft drawings remain as fallbacks for unsupported types. The drawing styles include separate engine nacelle accents.
 
-1. Put this catalogue in the card's source path or prepend it during scripts/build.js.
-2. Replace the generic planeDrawing(family, heading) call with HAAircraftBlueprintLibrary.draw(code, heading, model).
-3. Add .engine styling to the card stylesheet.
-4. Rebuild dist/HAAircraftBlueprint.js from the updated source.
-5. Credit the Wingspan project in the repository README and keep WINGSPAN-LICENSE.
-
-The repository's existing visual regression needs a Home Assistant/browser preview after integration; this file has not yet been pushed or exercised inside the HA card.
+The card has not yet been previewed in a running Home Assistant instance. Verify the silhouettes at desktop and mobile sizes, especially variants that share a family planform.
 
 ## Sources
 

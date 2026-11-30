@@ -132,11 +132,12 @@ npm ci
 npm run check
 ```
 
-`src/HAAircraftBlueprint.js` is the source of truth. `npm run build` creates the committed `dist/HAAircraftBlueprint.js` Marketplace artifact. GitHub Actions runs HACS validation, builds the artifact, and runs regression tests on pushes and pull requests. Publishing a GitHub Release attaches the built JavaScript file as a release asset.
+`src/HAAircraftBlueprint.js` contains the card, and `src/ord-aircraft-library.js` contains the aircraft planform catalogue. `npm run build` combines both sources into the committed `dist/HAAircraftBlueprint.js` Marketplace artifact. GitHub Actions runs HACS validation, builds the artifact, and runs regression tests on pushes and pull requests. Publishing a GitHub Release attaches the built JavaScript file as a release asset.
 
 ## Credits
 
 - **FlightRadar24 data integration:** [AlexandrErohin/home-assistant-flightradar24](https://github.com/AlexandrErohin/home-assistant-flightradar24). Aircraft Blueprint consumes its Home Assistant entities and is not affiliated with FlightRadar24 or the integration author.
+- **Aircraft dimensions:** [Wingspan](https://github.com/anldrms/wingspan) supplied published length and wingspan reference values for the aircraft catalogue. The planform illustrations are simplified original SVG approximations. See [`licenses/WINGSPAN-LICENSE`](licenses/WINGSPAN-LICENSE).
 - **Presentation inspiration:** **Adam Oberley** and [HABirdDashboard / Bird Card](https://github.com/adamoberley/HABirdDashboard). The artwork-led dashboard presentation and general project-publishing approach informed this independent implementation. This repository does not include Bird Card source code or bird artwork.
 
 ## License

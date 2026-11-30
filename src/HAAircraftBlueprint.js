@@ -22,6 +22,7 @@ const STYLE = `
 .stage svg{width:min(100%,520px);height:245px;overflow:visible}
 .guide{fill:none;stroke:#37658e;stroke-width:.8;stroke-dasharray:3 6;opacity:.8}
 .airframe{fill:#b9dcf51a;stroke:#d9efff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 7px #74b9f477)}
+.engine{fill:#3779a5;stroke:#a9d6f2;stroke-width:1;filter:drop-shadow(0 0 3px #74b9f477)}
 .detail{fill:none;stroke:#83b5df;stroke-width:.8;opacity:.85}
 .cross{stroke:#4d80a9;stroke-width:.7;fill:none}
 .empty{color:#a8c6e2;font:12px ui-monospace,monospace;letter-spacing:1px;text-align:center;padding:70px 10px}
@@ -62,7 +63,11 @@ function familyOf(f) {
   if (/^(A|B|E|CRJ|MD|DC|F|G|L)/.test(code) || /airbus|boeing|embraer|business jet|jet/.test(model)) return 'jet';
   return 'unknown';
 }
-function planeDrawing(family, heading) {
+function planeDrawing(family, heading, code, model) {
+  const library = window.HAAircraftBlueprintLibrary;
+  const aircraftDrawing = library?.draw(code, heading, model);
+  if (aircraftDrawing) return aircraftDrawing;
+
   const h = Number(heading);
   const rotation = Number.isFinite(h) ? `rotate(${h} 260 125)` : '';
   // Deliberately generic family silhouettes until model-specific art is curated.
@@ -156,9 +161,9 @@ class HAAircraftBlueprint extends HTMLElement {
     const emptyMessage = unavailable ? 'FLIGHTRADAR24 SENSOR NOT FOUND OR UNAVAILABLE' : stale ? 'NO RECENT SENSOR UPDATE · CHECK INTEGRATION' : 'NO AIRCRAFT CURRENTLY REPORTED IN THIS AREA';
     this.shadowRoot.innerHTML = `<style>${STYLE}</style><ha-card class="card">
       <div class="head"><span>HAAircraftBlueprint / Airspace</span><span class="live">${status}</span></div>
-      <div class="stage">${f ? `<svg viewBox="0 0 520 250" role="img" aria-label="Generic ${safe(family)} aircraft blueprint illustration">
+      <div class="stage">${f ? `<svg viewBox="0 0 520 250" role="img" aria-label="Blueprint illustration of ${safe(model)} (${safe(code)})">
         <path class="guide" d="M260 5V245M15 125H505"/><circle class="guide" cx="260" cy="125" r="104"/><circle class="guide" cx="260" cy="125" r="82"/>
-        ${planeDrawing(family, heading)}<path class="cross" d="M24 24h20M34 14v20M476 226h20M486 216v20"/>
+        ${planeDrawing(family, heading, code, model)}<path class="cross" d="M24 24h20M34 14v20M476 226h20M486 216v20"/>
       </svg>` : `<div class="empty">${emptyMessage}</div>`}</div>
       <div class="info"><div><div class="model">${safe(model)}</div><div class="ident">${safe(code)} · ${safe(reg)} · ${safe(flightNo)} / ${safe(callsign)}</div></div>
       <div class="nav">${all.length > 1 ? `<button data-action="prev" aria-label="Previous aircraft">‹</button><span class="counter">${this._index+1} / ${all.length}</span><button data-action="next" aria-label="Next aircraft">›</button>` : `<span class="counter">${all.length ? '1 AIRCRAFT' : 'SCANNING'}</span>`}</div></div>
