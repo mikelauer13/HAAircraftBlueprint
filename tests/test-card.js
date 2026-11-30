@@ -35,6 +35,8 @@ vm.runInNewContext(source, context, { filename: 'HAAircraftBlueprint.js' });
 assert.ok(registry.has('ha-aircraft-blueprint'), 'custom element registered');
 assert.ok(registry.has('ha-aircraft-blueprint-editor'), 'visual editor registered');
 assert.ok(window.customCards.some(card => card.type === 'ha-aircraft-blueprint'), 'HA card picker registration');
+assert.equal(Object.keys(window.HAAircraftBlueprintLibrary.catalogue).length, 40, 'aircraft planform catalogue is loaded');
+assert.notEqual(window.HAAircraftBlueprintLibrary.draw('B738', 0), window.HAAircraftBlueprintLibrary.draw('E75L', 0), 'catalogued aircraft receive distinct planform drawings');
 const Card = registry.get('ha-aircraft-blueprint');
 const card = new Card();
 const flights = [
@@ -46,6 +48,7 @@ card.setConfig({ entity: 'sensor.flightradar24_current_in_area', rotate_seconds:
 assert.equal(intervals.size, 0, 'timer is not started before card is connected');
 card.hass = { states: { 'sensor.flightradar24_current_in_area': { state: '2', last_updated: new Date().toISOString(), attributes: { flights } } } };
 assert.match(card.shadowRoot.innerHTML, /<svg/, 'blueprint SVG renders');
+assert.match(card.shadowRoot.innerHTML, /<path class="airframe" d="M /, 'catalogue planform is rendered in the card');
 assert.match(card.shadowRoot.innerHTML, /Boeing 737-800/, 'model displayed');
 assert.match(card.shadowRoot.innerHTML, /N123AB/, 'registration displayed');
 assert.match(card.shadowRoot.innerHTML, /35,000 ft/, 'altitude displayed');

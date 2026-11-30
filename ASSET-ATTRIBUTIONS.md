@@ -45,6 +45,15 @@ Use one entry per bundled asset:
 - **Status:** Not approved by this entry.
 - **Review note:** Confirm the exact drawing page and license before use. Verify the depicted configuration (for example, skids versus floats).
 
+## Aircraft dimension reference data
+
+- **Project:** [Wingspan](https://github.com/anldrms/wingspan)
+- **Use:** Published aircraft lengths and wingspans used to scale the catalogue's plan-view illustrations.
+- **Artwork:** The catalogue's SVG planforms are simplified original approximations; Wingspan's drawing generator and SVG artwork are not included.
+- **License evidence:** [`licenses/WINGSPAN-LICENSE`](licenses/WINGSPAN-LICENSE) (MIT).
+- **Source file:** https://github.com/anldrms/wingspan
+- **Date checked:** 2026-11-29
+
 ## Third-party integration
 Aircraft Blueprint consumes data from the separate Home Assistant FlightRadar24 integration:
 https://github.com/AlexandrErohin/home-assistant-flightradar24

@@ -10,16 +10,25 @@ views:
       - type: markdown
         content: |
           # Aircraft Blueprint Studio
-          Preview the artwork and controls with **fictional sample flights**.
-          This view does not contact FlightRadar24 and is not live tracking.
+
+          A blueprint portrait for each aircraft crossing your monitored airspace.
+
+          **Studio preview · fictional flights · not live tracking**
       - type: custom:ha-aircraft-blueprint
         mock_data: true
         rotate_seconds: 12
         max_aircraft: 16
       - type: markdown
         content: |
-          **Demo only:** registrations, callsigns, aircraft and telemetry are invented examples.
-          Switch to **Live Airspace** after configuring the FlightRadar24 integration.
+          ## Aircraft library
+
+          **40 aircraft codes | 12 families**
+
+          Coverage centers on ORD's most reported groups: 737, A320, E-Jet and CRJ families, plus widebodies.
+
+          Original plan-view approximations use published aircraft dimensions. These are for visual identification, not engineering drawings.
+
+          Open **Live Airspace** for the FlightRadar24 view.
   - title: Live Airspace
     path: live-airspace
     icon: mdi:radar
